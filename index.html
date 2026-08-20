@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">アジア技術開発協同組合｜外国人材と企業をつなぐ</title>
+    <meta name="description" data-i18n-attr="content" data-i18n="page_description" content="外国人技能実習制度および特定技能を通じ、外国人材の受入れを支援する監理団体です。2027年4月より育成就労制度へ円滑移行予定。">
+    <meta name="keywords" content="技能実習生, 育成就労制度, 特定技能, 外人材受入れ">
+    <style>
+        :root {
+            --navy: #0B1F3A;
+            --navy-light: #16325B;
+            --teal: #0D9488;
+            --teal-light: #CCFBF1;
+            --teal-gradient: linear-gradient(135deg, #0D9488, #14B8A6);
+            --orange: #F97316;
+            --orange-dark: #EA580C;
+            --orange-gradient: linear-gradient(135deg, #FF7E5F, #FEB47B);
+            --white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --text: #1E293B;
+            --muted: #64748B;
+            --green: #10B981;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(11, 31, 58, 0.08);
+            --shadow-lg: 0 20px 35px -10px rgba(11, 31, 58, 0.15);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            color: var(--text);
+            line-height: 1.8;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(13, 148, 136, 0.05), transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.05), transparent 35%),
+                var(--bg-light);
+            padding-top: 120px;
+            font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 90px 0; scroll-margin-top: 100px; }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--orange-gradient);
+            width: 0%; z-index: 1001; transition: width 0.1s ease-out;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            letter-spacing: .02em;
+            font-weight: 800;
+        }
+        h2::after {
+            content: "";
+            width: 70px;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--teal), var(--orange));
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all .7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in.active { opacity: 1; transform: translateY(0); }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.82rem;
+            padding: 6px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .top-bar-inner { display: flex; justify-content: space-between; align-items: center; }
+        .top-info { display: flex; gap: 20px; }
+        .top-info span { display: flex; align-items: center; gap: 6px; }
+
+        /* Header Layout Premium Glassmorphism */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 32px;
+            background: rgba(255,255,255,.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 20px rgba(0,0,0,.04);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 999;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: .02em;
+        }
+        nav ul { display: flex; list-style: none; gap: 14px; flex-wrap: wrap; align-items: center; }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: .9rem;
+            font-weight: 600;
+            transition: .25s;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        nav a:hover { color: var(--teal); background: var(--teal-light); }
+        .lang-select {
+            border: 2px solid var(--teal);
+            border-radius: 999px;
+            padding: 6px 12px;
+            background: white;
+            color: var(--navy);
+            cursor: pointer;
+            font-weight: 700;
+            outline: none;
+            font-size: 0.85rem;
+            transition: all .2s;
+        }
+        .lang-select:hover { box-shadow: 0 0 10px rgba(13,148,136,0.3); }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(125deg, rgba(11,31,58,.92), rgba(22,50,91,.85)),
+                url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=90') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 140px 20px 120px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: var(--shadow-lg);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.3;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255,255,255,.95);
+        }
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--orange-gradient);
+            color: white;
+            box-shadow: 0 10px 20px rgba(249,115,22,.3);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(249,115,22,.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,.15);
+            border: 1.5px solid rgba(255,255,255,.8);
+            color: white;
+            backdrop-filter: blur(8px);
+        }
+        .btn-secondary:hover { background: white; color: var(--navy); transform: translateY(-3px); }
+
+        /* Stats Bar Dynamic Hover */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 20;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--teal);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+        /* System Transition */
+        .system-transition {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(226,232,240,0.8);
+        }
+        .transition-row { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 35px; }
+        .system-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform .3s;
+        }
+        .system-circle:hover { transform: scale(1.04); }
+        .system-current { background: #F1F5F9; border: 3px dashed #64748B; }
+        .system-new { background: #ECFDF5; border: 3px solid var(--green); box-shadow: 0 10px 25px rgba(16,185,129,0.15); }
+        .system-circle h4 { font-size: .95rem; margin-bottom: 8px; color: var(--muted); }
+        .system-circle .name { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+        .system-current .name { color: var(--navy); }
+        .system-new .name { color: var(--green); }
+        .system-circle .date { font-size: .88rem; font-weight: 600; }
+        .arrow { font-size: 2.5rem; color: var(--orange); font-weight: 800; }
+        
+        .note-box {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #FFF7ED;
+            border-left: 5px solid var(--orange);
+            border-radius: 12px;
+            padding: 22px 26px;
+        }
+        .note-box h5 { color: var(--orange-dark); margin-bottom: 8px; font-size: 1.05rem; }
+
+        /* About Section */
+        .about-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #E2E8F0;
+        }
+
+        /* Value Points */
+        .points-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 40px; }
+        .point-card {
+            background: white;
+            padding: 30px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--teal);
+            border-left: 1px solid #E2E8F0;
+            border-right: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        .point-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .point-card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .point-card p { font-size: 0.92rem; color: var(--muted); }
+
+        /* Services Section */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .service-card {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #E2E8F0;
+            transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--teal-gradient);
+        }
+        .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: rgba(13,148,136,0.3); }
+        .service-card h3 { color: var(--navy); margin-bottom: 12px; font-size: 1.2rem; }
+        .service-card p { color: var(--muted); font-size: .95rem; line-height: 1.7; }
+
+        /* Timeline Flow */
+        .flow-timeline { position: relative; max-width: 900px; margin: 0 auto; }
+        .flow-timeline::before {
+            content: ""; position: absolute; top: 0; left: 50%; width: 3px; height: 100%;
+            background: linear-gradient(to bottom, var(--teal), var(--orange));
+            transform: translateX(-50%);
+        }
+        .flow-step { display: flex; margin: 45px 0; position: relative; }
+        .flow-step:nth-child(odd) { flex-direction: row-reverse; }
+        .flow-number {
+            width: 50px; height: 50px;
+            background: var(--orange-gradient);
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; font-weight: 800;
+            position: absolute; left: 50%; transform: translateX(-50%); z-index: 10;
+            box-shadow: 0 0 0 6px white, 0 6px 15px rgba(249,115,22,0.3);
+        }
+        .flow-content {
+            width: 45%; background: white; padding: 26px; border-radius: var(--radius);
+            box-shadow: var(--shadow-md); border: 1px solid #E2E8F0; transition: all 0.3s ease;
+        }
+        .flow-content:hover { transform: scale(1.02); }
+        .flow-content h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.1rem; }
+        .flow-content p { color: var(--muted); font-size: .92rem; }
+
+        /* Contact & Partner */
+        .partner-info {
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            padding: 35px; border-radius: var(--radius); border-left: 6px solid var(--teal);
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .info-block, .contact-form {
+            background: white; padding: 35px; border-radius: var(--radius);
+            border: 1px solid #E2E8F0; box-shadow: var(--shadow-md);
+        }
+        .info-block h3, .contact-form h3 { color: var(--navy); margin-bottom: 20px; font-size: 1.3rem; }
+        .info-block p { margin: 14px 0; color: var(--muted); }
+        .info-block a { color: var(--teal); font-weight: 700; text-decoration: none; }
+        .contact-form label { display: block; margin: 16px 0 6px; font-weight: 700; color: var(--text); font-size: .95rem; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 12px 16px; border: 1.5px solid #CBD5E1; border-radius: 10px;
+            font-size: 1rem; transition: .2s; outline: none;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13,148,136,0.15);
+        }
+        .required { background: #EF4444; color: white; font-size: .75rem; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+
+        /* Government Links */
+        .gov-list { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+        .gov-list a {
+            padding: 12px 24px; background: white; border: 1px solid #E2E8F0;
+            border-radius: 999px; color: var(--navy); text-decoration: none; font-weight: 700;
+            box-shadow: var(--shadow-sm); transition: all .25s;
+        }
+        .gov-list a:hover { background: var(--teal); color: white; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(13,148,136,0.2); }
+
+        /* FAQ */
+        .faq-search { margin-bottom: 30px; text-align: center; }
+        .faq-search input {
+            width: 100%; max-width: 500px; padding: 14px 20px; border-radius: 999px;
+            border: 2px solid #CBD5E1; outline: none; font-size: 0.95rem; transition: .2s;
+        }
+        .faq-search input:focus { border-color: var(--teal); box-shadow: 0 0 10px rgba(13,148,136,0.15); }
+        .faq-list { max-width: 900px; margin: 0 auto; }
+        .faq-item {
+            background: white; border-radius: 12px; margin-bottom: 16px;
+            box-shadow: var(--shadow-sm); border: 1px solid #E2E8F0; overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; background: white; transition: .2s;
+        }
+        .faq-question:hover { background: #F8FAFC; }
+        .faq-question h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+        .faq-toggle { font-size: 1.4rem; font-weight: 800; color: var(--teal); transition: transform .3s; }
+        .faq-answer { max-height: 0; overflow: hidden; padding: 0 24px; color: var(--muted); transition: all .3s ease; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 24px 20px; }
+        .faq-item.active .faq-toggle { transform: rotate(45deg); }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px;
+            background: var(--navy); color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; text-decoration: none; font-size: 1.2rem;
+            box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 99;
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+        .back-to-top:hover { background: var(--teal); transform: translateY(-4px); }
+
+        /* Footer */
+        footer { background: var(--navy); color: white; padding: 60px 0 24px; margin-top: 40px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-content h3, .footer-content h4 { color: white; margin-bottom: 16px; }
+        .footer-content ul { list-style: none; }
+        .footer-content li { margin: 8px 0; }
+        .footer-content a { color: #94A3B8; text-decoration: none; transition: .2s; }
+        .footer-content a:hover { color: white; }
+        .copyright { text-align: center; border-top: 1px solid #1E293B; padding-top: 24px; font-size: .88rem; color: #64748B; }
+
+        .privacy-agree { margin: 20px 0; font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+        .privacy-agree input { width: auto; }
+
+        @media(max-width:768px) {
+            body { padding-top: 130px; }
+            .top-bar { display: none; }
+            header { top: 0; }
+            section { padding: 65px 0; }
+            .header-inner { flex-direction: column; gap: 10px; }
+            .contact-wrap { grid-template-columns: 1fr; }
+            .flow-timeline::before { left: 25px; }
+            .flow-step, .flow-step:nth-child(odd) { flex-direction: column; padding-left: 60px; }
+            .flow-number { left: 0; transform: none; }
+            .flow-content { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-info">
+                <span>📍 <span data-i18n="top_location">愛知県東海市名和町</span></span>
+                <span>📞 <a href="tel:0526040020" style="color:white; text-decoration:none;">052-604-0020</a></span>
+            </div>
+            <div>
+                <span data-i18n="top_hours">受付時間: 平日 8:00 - 17:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#home" class="logo" data-i18n="logo">アジア技術開発協同組合</a>
+            <nav>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">ホーム</a></li>
+                    <li><a href="#about" data-i18n="nav_about">組合概要</a></li>
+                    <li><a href="#services" data-i18n="nav_services">事業内容</a></li>
+                    <li><a href="#system" data-i18n="nav_system">制度移行</a></li>
+                    <li><a href="#flow" data-i18n="nav_flow">受入れの流れ</a></li>
+                    <li><a href="#faq" data-i18n="nav_faq">よくある質問</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">お問い合わせ</a></li>
+                    <li>
+                        <select class="lang-select" id="langSwitch">
+                            <option value="ja">日本語</option>
+                            <option value="vi">Tiếng Việt</option>
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="en">English</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container fade-in">
+            <span class="hero-badge" data-i18n="hero_badge">優良な人材受入れと確かなサポート</span>
+            <h1 data-i18n="hero_title">人と企業をつなぎ、未来を支える。</h1>
+            <p data-i18n="hero_desc">優秀な外国人材の受入れを通じて、日本の産業発展と企業の成長に貢献します。</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary" data-i18n="hero_btn1">お問い合わせ</a>
+                <a href="#system" class="btn btn-secondary" data-i18n="hero_btn2">制度の変更について</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats Bar (Removed Country & Lang Count Stats) -->
+    <div class="container fade-in">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">6+</div>
+                <div class="stat-label" data-i18n="stat_occupations">建設・塗装分野などの専門職種</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label" data-i18n="stat_support">手厚い就労・生活サポート体制</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2027</div>
+                <div class="stat-label" data-i18n="stat_transition">育成就労制度へのスムーズ移行</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Transition Section -->
+    <section id="system" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="system_title">制度の変更について</h2>
+            <div class="system-transition">
+                <div class="transition-row">
+                    <div class="system-circle system-current">
+                        <h4 data-i18n="system_current_label">現在の制度</h4>
+                        <div class="name" data-i18n="system_current_name">技能実習制度</div>
+                        <div class="date" data-i18n="system_current_date">運用中</div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="system-circle system-new">
+                        <h4 data-i18n="system_new_label">新しい制度</h4>
+                        <div class="name" data-i18n="system_new_name">育成就労制度</div>
+                        <div class="date" data-i18n="system_new_date">2027年4月 移行開始</div>
+                    </div>
+                </div>
+                <div class="note-box">
+                    <h5 data-i18n="system_note_title">※ 移行に関する補足</h5>
+                    <p data-i18n="system_note_text">2027年4月以降、新規の受入れは「育成就労制度」に切り替わりますが、<strong>既に技能実習制度で在留中の方については、2030年まで対象期間が延長され、制度が継続・維持されます</strong>。当組合は期間が完了するまで、実習生の皆様と受入れ企業様への支援・管理を責任を持って継続いたします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="about_title">組合概要</h2>
+            <div class="about-card">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:40px;">
+                    <div>
+                        <p><strong data-i18n="about_name_label">名称：</strong><span data-i18n="about_name_value">アジア技術開発協同組合</span></p>
+                        <p><strong data-i18n="about_address_label">所在地：</strong><span data-i18n="about_address_value">〒476-0002 愛知県東海市名和町寅新田41番地の1</span><br>
+                        <a href="https://www.google.com/maps/place/Torashinden-41-1+Nawamachi,+Tokai,+Aichi+476-0002/@35.0452764,136.9121068,17z/data=!3m1!4b1!4m6!3m5!1s0x60037c3b062819a3:0xb0872b6e1d4a5a1e!8m2!3d35.045272!4d136.9146817!16s%2Fg%2F11clr5sdqw" target="_blank" data-i18n="about_map_link">地図を開く</a></p>
+                        <p><strong data-i18n="about_tel_label">TEL：</strong>052-604-0020</p>
+                        <p><strong data-i18n="about_rep_label">代表理事：</strong><span data-i18n="about_rep_value">山田 翔平</span></p>
+                    </div>
+                    <div style="text-align: center;">
+                        <h3 style="color: var(--navy); margin-bottom: 12px;" data-i18n="about_philosophy_title">組合理念</h3>
+                        <p data-i18n="about_philosophy_text">アジア技術開発協同組合は、外国人材の受入れ制度を通じて、日本企業と外国人材をつなぎ、日本の産業発展に貢献します。<br><br>現在は技能実習制度に対応するとともに、登録支援機関として特定技能外国人の受入れ・支援にも対応しています。また、2027年4月以降の育成就労制度にも円滑に対応する体制を整えています。</p>
+                    </div>
+                </div>
+
+                <!-- Quality Commitments -->
+                <div class="points-grid">
+                    <div class="point-card">
+                        <h3 data-i18n="point1_title">🛡️ 適正なコンプライアンス</h3>
+                        <p data-i18n="point1_desc">入管法および労働関係法令を厳格に遵守し、企業様と実習生の双方が安心できる環境を維持します。</p>
+                    </div>
+                    <div class="point-card">
+                        <h3 data-i18n="point2_title">🗣️ 充実した生活・母国語サポート</h3>
+                        <p data-i18n="point2_desc">母国語対応のネイティブスタッフが常駐し、迅速にトラブルや相談に対応します。</p>
+                    </div>
+                    <div class="point-card">
+                        <h3 data-i18n="point3_title">🤝 長期的な定着・成長支援</h3>
+                        <p data-i18n="point3_desc">技能実習から特定技能、育成就労へのスムーズなステップアップをバックアップします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="services_title">事業内容</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 data-i18n="service1_title">受入れ支援</h3>
+                    <p data-i18n="service1_desc">技能実習生、今後は育成就労外国人の受入れに関する各種手続きや計画立案を支援します。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service2_title">サポート業務</h3>
+                    <p data-i18n="service2_desc">法令に基づき、定期的な企業巡回と技能・就労状況の確認を行い、適正な受入れ体制を維持します。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service3_title">生活・教育支援</h3>
+                    <p data-i18n="service3_desc">日本語教育の支援や住居手配、生活上の相談に応じ、安心して働き暮らせる環境を整えます。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service4_title">行政手続き</h3>
+                    <p data-i18n="service4_desc">在留資格の更新や変更、入国管理局への申請業務を代行・同行支援します。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service5_title">多言語対応</h3>
+                    <p data-i18n="service5_desc">母国語での通訳・相談対応を行い、意思疎通の問題を解消します。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service6_title">制度移行支援</h3>
+                    <p data-i18n="service6_desc">2027年4月の育成就労制度への移行に伴う情報提供や手続き支援を行い、円滑な切り替えをサポートします。</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-i18n="service7_title">特定技能・登録支援機関業務</h3>
+                    <p data-i18n="service7_desc">当組合は登録支援機関として登録されており、特定技能外国人の受入れ・生活支援・就労支援に対応しています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow Section -->
+    <section id="flow" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="flow_title">受入れの流れ</h2>
+            <div class="flow-timeline">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow1_title">お問い合わせ</h3>
+                        <p data-i18n="flow1_desc">まずは電話またはフォームよりお気軽にお問い合わせください。各制度の概要から丁寧にご説明いたします。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow2_title">企業ヒアリング</h3>
+                        <p data-i18n="flow2_desc">受入れの目的・職種・人数・就業環境などを詳しくお聞きし、最適な受入れプランをご提案します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow3_title">人材選定・面接</h3>
+                        <p data-i18n="flow3_desc">現地送出機関と連携し、条件に合致する人材を選定し面接を実施します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow4_title">機構への書類提出</h3>
+                        <p data-i18n="flow4_desc">技能実習制度の場合はOTITへ、2027年4月以降の育成就労制度への移行後は新機構へ必要書類の届出を行います。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">5</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow5_title">在留資格申請</h3>
+                        <p data-i18n="flow5_desc">必要書類を整え、入国管理局への在留資格認定証明書交付申請を代行します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">6</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow6_title">査証取得・入国</h3>
+                        <p data-i18n="flow6_desc">査証手続きを完了し、来日・入国の手続きを支援します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">7</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow7_title">入国後講習1ヶ月間</h3>
+                        <p data-i18n="flow7_desc">日本語の基礎学習、日本の法律・ルール、生活マナー、労働安全衛生に関する講習を実施します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">8</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow8_title">企業への配属</h3>
+                        <p data-i18n="flow8_desc">講習修了後、実習生を受入れ企業様へ正式に配属し、業務を開始します。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">9</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow9_title">定着支援</h3>
+                        <p data-i18n="flow9_desc">定期的な企業訪問や生活相談、就労状況の確認を行い、適正な就業と生活を全面的にサポートします。</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">10</div>
+                    <div class="flow-content">
+                        <h3 data-i18n="flow10_title">制度移行対応</h3>
+                        <p data-i18n="flow10_desc">2027年4月以降は、育成就労制度への移行手続きをスムーズに行い、2030年まで継続的な支援を提供します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Section -->
+    <section id="partner" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="partner_title">送出機関</h2>
+            <div class="partner-info">
+                <h3>JVNET VIETNAM JOINT STOCK COMPANY (JVNET VN.,JSC)</h3>
+                <p><strong data-i18n="partner_address_label">所在地：</strong>12F-H.L BLD, No.82 Duy Tan, Dich Vong Hau, Cau Giay, Hanoi, Vietnam</p>
+                <p><strong data-i18n="partner_country_label">送出国：</strong><span data-i18n="partner_country_value">ベトナム</span></p>
+                <p><strong data-i18n="partner_rep_label">代表者：</strong>NGUYEN ANH DUNG</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="contact_title">お問い合わせ</h2>
+            <div class="contact-wrap">
+                <div class="info-block">
+                    <h3 data-i18n="contact_info_title">基本情報</h3>
+                    <p><strong data-i18n="contact_address_label">住所：</strong>〒476-0002<br><span data-i18n="about_address_value">愛知県東海市名和町寅新田41番地の1</span><br>
+                    <a href="https://www.google.com/maps/place/Torashinden-41-1+Nawamachi,+Tokai,+Aichi+476-0002/@35.0452764,136.9121068,17z/data=!3m1!4b1!4m6!3m5!1s0x60037c3b062819a3:0xb0872b6e1d4a5a1e!8m2!3d35.045272!4d136.9146817!16s%2Fg%2F11clr5sdqw" target="_blank" data-i18n="about_map_link">地図を開く</a></p>
+                    <p><strong data-i18n="contact_tel_label">TEL：</strong>052-604-0020</p>
+                    <p><strong data-i18n="contact_hours_label">営業時間：</strong><span data-i18n="contact_hours_value">月～金 8:00～17:00（土日休み）</span></p>
+                    <p><strong data-i18n="contact_sns_label">SNS：</strong><span data-i18n="contact_sns_value">LINE / Facebook / ZALO にて対応</span></p>
+                    <p><strong data-i18n="contact_lang_label">言語対応：</strong><span data-i18n="contact_lang_value">日本語、ベトナム語、インドネシア語、英語</span></p>
+                </div>
+                <div class="contact-form">
+                    <h3 data-i18n="contact_form_title">お問い合わせフォーム</h3>
+                    <form action="https://formspree.io/f/xdarvdnn" method="POST" id="contactForm">
+                        <input type="hidden" name="_subject" value="お問い合わせフォームからの送信">
+                        <input type="hidden" name="_language" value="ja" id="langField">
+
+                        <label data-i18n="form_name_label">お名前<span class="required" data-i18n="form_required">必須</span></label>
+                        <input type="text" name="お名前" required>
+
+                        <label data-i18n="form_company_label">会社名・団体名</label>
+                        <input type="text" name="会社名">
+
+                        <label data-i18n="form_email_label">メールアドレス<span class="required" data-i18n="form_required">必須</span></label>
+                        <input type="email" name="replyto" required>
+
+                        <label data-i18n="form_tel_label">電話番号</label>
+                        <input type="tel" name="電話番号" placeholder="例：090-1234-5678" data-i18n-placeholder="form_tel_placeholder">
+
+                        <label data-i18n="form_message_label">お問い合わせ内容<span class="required" data-i18n="form_required">必須</span></label>
+                        <textarea rows="5" name="お問い合わせ内容" placeholder="お問い合わせの詳細をご記入ください" data-i18n-placeholder="form_message_placeholder" required></textarea>
+
+                        <div class="privacy-agree">
+                            <input type="checkbox" id="agreePrivacy" name="同意">
+                            <label for="agreePrivacy">
+                                <span data-i18n="privacy_text_before">個人情報の取り扱いについて</span>
+                                <a href="https://asiatechdev-coop-privacypolicy.pages.dev/" target="_blank" data-i18n="privacy_link_text">こちら</a>
+                                <span data-i18n="privacy_text_after">を確認し、内容に同意します。</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;" disabled data-i18n="submit_btn">送信する</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Links Section -->
+    <section id="government" class="fade-in" style="background: white;">
+        <div class="container">
+            <h2 data-i18n="gov_title">関連機関</h2>
+            <div class="gov-list">
+                <a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener noreferrer" data-i18n="gov1">出入国在留管理庁</a>
+                <a href="https://www.mofa.go.jp/" target="_blank" rel="noopener noreferrer" data-i18n="gov2">外務省</a>
+                <a href="https://www.mhlw.go.jp/" target="_blank" rel="noopener noreferrer" data-i18n="gov3">厚生労働省</a>
+                <a href="https://www.otit.go.jp/" target="_blank" rel="noopener noreferrer" data-i18n="gov4">外国人技能実習機構</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="fade-in">
+        <div class="container">
+            <h2 data-i18n="faq_title">よくある質問</h2>
+            <div class="faq-search">
+                <input type="text" id="faqSearchInput" placeholder="キーワードで質問を検索 (例: 育成就労, 期間, 特定技能)" data-i18n-placeholder="faq_search_placeholder">
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-i18n="faq1_q">技能実習制度はいつまで続きますか？</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq1_a">2027年4月より新たな「育成就労制度」が始まりますが、すでに技能実習で在留中の方については2030年まで現行制度が継続されます。当組合では技能実習生の皆様が満了まで安心して技能修得に専念できるよう、責任をもって伴走支援を継続いたします。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-i18n="faq2_q">育成就労制度とは何ですか？技能実習制度との違いは？</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq2_a">2027年4月から導入される新しい受入れ制度で、「国際貢献」から「人材確保と育成」へと目的が転換されます。中長期的な就労と特定技能へのスムーズな移行を目的としています。実習生は3年間の育成期間を通じて確実に「特定技能1号」のレベルへ成長できるよう、体系的なキャリア形成と手厚い人権保護が担保されます。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-i18n="faq3_q">受け入れ可能な業種・職種は何ですか？</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq3_a">法令および関係機関の指定に基づき、広範な産業分野に対応しております。具体的な対象職種や要件については、受入れ企業様のニーズに合わせて個別にご案内させていただきますので、お気軽にご相談ください。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-i18n="faq4_q">育成就労制度の主な特徴や従来の制度との大きな違いは何ですか？</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq4_a">新制度では、3年間の育成期間を経て「特定技能1号」水準へのステップアップを目指します。また、一定の条件（日本語能力や就労期間等）を満たすことで、本人の意向による転籍（転籍制限の緩和）が認められる点が大きな特徴です。これにより、実習生自身の就労意欲や長期的なモチベーション向上を図るとともに、企業にとっても長期的な人材定着が期待できます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3 data-i18n="footer_org_name">アジア技術開発協同組合</h3>
+                <p>〒476-0002<br><span data-i18n="about_address_value">愛知県東海市名和町寅新田41番地の1</span><br>TEL: 052-604-0020</p>
+            </div>
+            <div>
+                <h4 data-i18n="footer_links_title">リンク</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">ホーム</a></li>
+                    <li><a href="#about" data-i18n="nav_about">組合概要</a></li>
+                    <li><a href="#services" data-i18n="nav_services">事業内容</a></li>
+                    <li><a href="#contact" data-i18n="nav_contact">お問い合わせ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer_system_title">対応制度</h4>
+                <ul>
+                    <li data-i18n="footer_system1">外国人技能実習制度</li>
+                    <li data-i18n="footer_system2">特定技能制度</li>
+                    <li data-i18n="footer_system4">育成就労制度（2027年4月〜）</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright" data-i18n="copyright">
+            © 2026 アジア技術開発協同組合 All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ja: {},
+            vi: {
+                page_title: "Hợp tác xã Phát triển Kỹ thuật Châu Á",
+                logo: "Hợp tác xã Phát triển Kỹ thuật Châu Á",
+                top_location: "Aichi-ken, Tokai-shi", top_hours: "Giờ làm việc: T2-T6 8:00 - 17:00",
+                hero_badge: "Tiếp nhận nhân lực chất lượng & Hỗ trợ toàn diện",
+                nav_home: "Trang chủ", nav_about: "Giới thiệu", nav_services: "Dịch vụ", nav_system: "Chuyển đổi", nav_flow: "Quy trình", nav_faq: "FAQ", nav_contact: "Liên hệ",
+                hero_title: "Kết nối con người và doanh nghiệp, nâng đỡ tương lai.",
+                hero_desc: "Đóng góp vào sự phát triển của các ngành công nghiệp Nhật Bản thông qua việc tiếp nhận nguồn nhân lực chất lượng cao.",
+                hero_btn1: "Liên hệ", hero_btn2: "Thay đổi chế độ",
+                stat_occupations: "Các ngành nghề chuyên môn phong phú", stat_support: "Hệ thống hỗ trợ làm việc và đời sống tận tâm", stat_transition: "Chuyển đổi linh hoạt sang chế độ 2027",
+                system_title: "Thay đổi chế độ", system_current_label: "Hiện tại", system_current_name: "Thực tập kỹ năng", system_current_date: "Đang áp dụng",
+                system_new_label: "Chế độ mới", system_new_name: "Đào tạo - Việc làm", system_new_date: "Tháng 4/2027",
+                system_note_title: "※ Ghi chú chuyển đổi", system_note_text: "Các thực tập sinh hiện tại tiếp tục được duy trì đến năm 2030.",
+                about_title: "Giới thiệu Hợp tác xã", about_name_label: "Tên: ", about_name_value: "Hợp tác xã Phát triển Kỹ thuật Châu Á",
+                about_address_label: "Địa chỉ: ", about_address_value: "41-1 Torashinden, Nawa-cho, Tokai-shi, Aichi", about_map_link: "Mở bản đồ",
+                about_tel_label: "SĐT: ", about_rep_label: "Đại diện: ", about_rep_value: "Yamada Shohei",
+                about_philosophy_title: "Triết lý", about_philosophy_text: "Kết nối doanh nghiệp Nhật Bản với nhân lực nước ngoài. Hiện nay chúng tôi đang chính thức tiếp nhận thực tập sinh và lao động kỹ năng đặc định, đồng thời sẵn sàng thích ứng linh hoạt với Chế độ Đào tạo - Việc làm mới từ năm 2027.",
+                point1_title: "🛡️ Tuân thủ pháp luật nghiêm ngặt", point1_desc: "Đảm bảo quyền lợi tối đa cho doanh nghiệp và người lao động theo luật pháp Nhật Bản.",
+                point2_title: "🗣️ Hỗ trợ tiếng mẹ đẻ 24/7", point2_desc: "Đội ngũ nhân sự bản ngữ sẵn sàng hỗ trợ, giải quyết phát sinh kịp thời.",
+                point3_title: "🤝 Phát triển sự nghiệp bền vững", point3_desc: "Đồng hành từ Thực tập sinh lên Kỹ năng đặc định và Chế độ đào tạo việc làm mới.",
+                services_title: "Dịch vụ", service1_title: "Hỗ trợ tiếp nhận", service1_desc: "Hỗ trợ thủ tục tiếp nhận thực tập sinh và đào tạo lao động.",
+                service2_title: "Quản lý hỗ trợ", service2_desc: "Kiểm tra định kỳ để đảm bảo quy trình làm việc đúng pháp luật.",
+                service3_title: "Hỗ trợ đời sống", service3_desc: "Đào tạo tiếng Nhật, hỗ trợ nhà ở và tư vấn cuộc sống.",
+                service4_title: "Thủ tục hành chính", service4_desc: "Đại diện làm thủ tục tư cách lưu trú.",
+                service5_title: "Đa ngôn ngữ đối ứng", service5_desc: "Hỗ trợ phiên dịch, tư vấn bằng tiếng mẹ đẻ và có hỗ trợ trao đổi bằng tiếng Việt và tiếng Nhật để giải quyết rào cản giao tiếp.",
+                service6_title: "Chuyển đổi chế độ", service6_desc: "Hỗ trợ chuyển đổi sang chế độ mới năm 2027.",
+                service7_title: "Kỹ năng đặc định", service7_desc: "Tổ chức hỗ trợ đăng ký cho lao động kỹ năng đặc định.",
+                flow_title: "Quy trình", flow1_title: "Tư vấn", flow1_desc: "Giải thích chi tiết về quy trình.", flow2_title: "Phỏng vấn DN", flow2_desc: "Khảo sát nhu cầu tiếp nhận.",
+                flow3_title: "Tuyển chọn", flow3_desc: "Phỏng vấn ứng viên.", flow4_title: "Nộp hồ sơ", flow4_desc: "Nộp lên cơ quan quản lý.", flow5_title: "Xin Visa", flow5_desc: "Xin chứng nhận lưu trú.",
+                flow6_title: "Nhập cảnh", flow6_desc: "Đón và làm thủ tục nhập cảnh.", flow7_title: "Đào tạo 1 tháng", flow7_desc: "Học tiếng và kỹ năng sống.", flow8_title: "Phân công", flow8_desc: "Bắt đầu làm việc tại doanh nghiệp.",
+                flow9_title: "Đồng hành", flow9_desc: "Hỗ trợ suốt quá trình làm việc.", flow10_title: "Chuyển đổi", flow10_desc: "Hỗ trợ chuyển đổi chế độ năm 2027.",
+                partner_title: "Đối tác phái cử", partner_address_label: "Địa chỉ: ", partner_country_label: "Quốc gia: ", partner_country_value: "Việt Nam", partner_rep_label: "Đại diện: ",
+                contact_title: "Liên hệ", contact_info_title: "Thông tin", contact_address_label: "Địa chỉ: ", contact_tel_label: "SĐT: ", contact_hours_label: "Giờ làm việc: ", contact_hours_value: "Thứ 2 - Thứ 6 (8:00 - 17:00)",
+                contact_sns_label: "Mạng xã hội: ", contact_sns_value: "LINE / Facebook / ZALO", contact_lang_label: "Ngôn ngữ hỗ trợ: ", contact_lang_value: "Tiếng Nhật, Tiếng Việt, Tiếng Indonesia, Tiếng Anh",
+                contact_form_title: "Form liên hệ", form_name_label: "Họ tên", form_required: "Bắt buộc", form_company_label: "Tên công ty", form_email_label: "Email", form_tel_label: "Số điện thoại", form_tel_placeholder: "VD: 090-1234-5678",
+                form_message_label: "Nội dung", form_message_placeholder: "Nhập chi tiết yêu cầu...", privacy_text_before: "Tôi đồng ý với ", privacy_link_text: "chính sách bảo mật", privacy_text_after: ".", submit_btn: "Gửi ngay",
+                gov_title: "Cơ quan liên quan", gov1: "Cục XLNC", gov2: "Bộ Ngoại giao", gov3: "Bộ Y tế & Lao động", gov4: "OTIT",
+                faq_title: "Hỏi đáp", faq_search_placeholder: "Tìm kiếm câu hỏi (VD: 育成就労, thời hạn...)", 
+                faq1_q: "Thực tập kỹ năng kéo dài đến khi nào?", faq1_a: "Chế độ hiện tại tiếp tục duy trì đến năm 2030 đối với thực tập sinh đã nhập cảnh. Hợp tác xã cam kết tiếp tục đồng hành và hỗ trợ tối đa để các bạn thực tập sinh an tâm hoàn thành chương trình.", 
+                faq2_q: "Chế độ Đào tạo - Việc làm (育成就労) khác gì so với Thực tập kỹ năng?", faq2_a: "Mục đích chuyển đổi sang thu hút và đào tạo nguồn nhân lực, hướng tới làm việc lâu dài và chuyển đổi lên visa Kỹ năng đặc định. Chế độ mới bảo đảm định hướng phát triển sự nghiệp rõ ràng trong 3 năm và chú trọng bảo vệ quyền lợi chính đáng cho người lao động.", 
+                faq3_q: "Những ngành nào được tiếp nhận?", faq3_a: "Chúng tôi tiếp nhận đa dạng các ngành nghề theo quy định của pháp luật Nhật Bản. Hãy liên hệ với chúng tôi để được tư vấn chi tiết theo nhu cầu cụ thể.", 
+                faq4_q: "Điểm khác biệt cốt lõi của Chế độ Đào tạo - Việc làm mới là gì?", faq4_a: "Hệ thống mới tập trung phát triển kỹ năng lên trình độ Kỹ năng đặc định số 1 trong 3 năm, đồng thời cho phép người lao động chuyển công ty (chuyển việc) khi đáp ứng đủ các điều kiện quy định. Điều này thúc đẩy động lực làm việc lâu dài của lao động và hỗ trợ doanh nghiệp giữ chân nhân tài bền vững.",
+                footer_org_name: "Hợp tác xã Phát triển Kỹ thuật Châu Á", footer_links_title: "Liên kết", footer_system_title: "Chế độ", footer_system1: "Thực tập kỹ năng", footer_system2: "Kỹ năng đặc định", footer_system4: "Đào tạo việc làm (2027)", copyright: "© 2026 Asia Technology Development Cooperative."
+            },
+            id: {
+                page_title: "Koperasi Pengembangan Teknologi Asia",
+                logo: "Koperasi Pengembangan Teknologi Asia",
+                top_location: "Kota Tokai, Prefektur Aichi", top_hours: "Jam Kerja: Senin-Jumat 8:00 - 17:00",
+                hero_badge: "Penerimaan Tenaga Kerja Berkualitas & Dukungan Terpercaya",
+                nav_home: "Beranda", nav_about: "Profil", nav_services: "Layanan", nav_system: "Transisi System", nav_flow: "Alur", nav_faq: "FAQ", nav_contact: "Kontak",
+                hero_title: "Menghubungkan manusia dan perusahaan, menyokong masa depan.",
+                hero_desc: "Mendukung pengembangan industri di Jepang dengan tenaga kerja asing berkualitas.",
+                hero_btn1: "Hubungi Kami", hero_btn2: "Tentang Perubahan Sistem",
+                stat_occupations: "Pekerjaan Spesialis Beragam", stat_support: "Dukungan Kerja & Kehidupan yang Ramah", stat_transition: "Transisi Mulus ke Sistem 2027",
+                system_title: "Perubahan Sistem", system_current_label: "Sistem Saat Ini", system_current_name: "Magang Teknis", system_current_date: "Berjalan",
+                system_new_label: "Sistem Baru", system_new_name: "Pelatihan Kerja", system_new_date: "April 2027",
+                system_note_title: "※ Catatan Transisi", system_note_text: "Peserta magang saat ini diperpanjang hingga tahun 2030.",
+                about_title: "Profil Koperasi", about_name_label: "Nama: ", about_name_value: "Koperasi Pengembangan Teknologi Asia",
+                about_address_label: "Alamat: ", about_address_value: "41-1 Torashinden, Nawa-cho, Tokai-shi, Aichi", about_map_link: "Buka Peta",
+                about_tel_label: "TEL: ", about_rep_label: "Perwakilan: ", about_rep_value: "Shohei Yamada",
+                about_philosophy_title: "Filosofi", about_philosophy_text: "Menghubungkan perusahaan Jepang dan tenaga kerja asing. Saat ini kami secara aktif menerima peserta magang dan tenaga kerja Tokutei Gino serta siap menghadapi transisi ke Sistem Baru pada tahun 2027.",
+                point1_title: "🛡️ Kepatuhan Hukum Ketat", point1_desc: "Menjamin hak perusahaan dan pekerja sesuai hukum yang berlaku di Jepang.",
+                point2_title: "🗣️ Dukungan Bahasa Ibu 24/7", point2_desc: "Staf penutur asli siap membantu menyelesaikan kendala secara cepat.",
+                point3_title: "🤝 Pengembangan Karir Berkelanjutan", point3_desc: "Mendukung kenaikan jenjang dari Magang ke Tokutei Gino dan Sistem Baru.",
+                services_title: "Layanan Kami", service1_title: "Dukungan Penerimaan", service1_desc: "Prosedur penerimaan magang dan pekerja pelatihan.",
+                service2_title: "Manajemen & Dukungan", service2_desc: "Kunjungan rutin sesuai peraturan hukum.",
+                service3_title: "Dukungan Kehidupan", service3_desc: "Pendidikan bahasa Jepang dan tempat tinggal.",
+                service4_title: "Prosedur Administrasi", service4_desc: "Aplikasi status tinggal ke imigrasi.",
+                service5_title: "Dukungan Banyak Bahasa", service5_desc: "Dukungan penerjemahan dan konsultasi dalam bahasa ibu, serta mendukung komunikasi dalam bahasa Vietnam dan bahasa Jepang untuk mengatasi kendala komunikasi.",
+                service6_title: "Dukungan Transisi", service6_desc: "Dukungan transisi ke sistem baru 2027.",
+                service7_title: "Pekerja Keterampilan Khusus", service7_desc: "Layanan Organisasi Pendukung Terdaftar (Tokutei Gino).",
+                flow_title: "Alur Penerimaan", flow1_title: "Konsultasi", flow1_desc: "Penjelasan terperinci mengenai sistem.", flow2_title: "Wawancara Perusahaan", flow2_desc: "Pemeriksaan kebutuhan perusahaan.",
+                flow3_title: "Seleksi Kandidat", flow3_desc: "Wawancara calon peserta.", flow4_title: "Pengajuan Dokumen", flow4_desc: "Pengajuan ke instansi terkait.", flow5_title: "Aplikasi Visa", flow5_desc: "Pengurusan sertifikat tinggal (COE).",
+                flow6_title: "Kedatangan", flow6_desc: "Proses penjemputan dan administrasi.", flow7_title: "Pelatihan 1 Bulan", flow7_desc: "Pembekalan bahasa dan aturan hidup.", flow8_title: "Penempatan", flow8_desc: "Mulai bekerja di perusahaan.",
+                flow9_title: "Dukungan Berkelanjutan", flow9_desc: "Pendampingan rutin selama bekerja.", flow10_title: "Transisi Sistem", flow10_desc: "Dukungan transisi sistem di tahun 2027.",
+                partner_title: "Lembaga Pengirim", partner_address_label: "Alamat: ", partner_country_label: "Negara: ", partner_country_value: "Vietnam", partner_rep_label: "Perwakilan: ",
+                contact_title: "Kontak", contact_info_title: "Informasi", contact_address_label: "Alamat: ", contact_tel_label: "TEL: ", contact_hours_label: "Jam Kerja: ", contact_hours_value: "Senin - Jumat (8:00 - 17:00)",
+                contact_sns_label: "SNS: ", contact_sns_value: "LINE / Facebook / ZALO", contact_lang_label: "Dukungan Bahasa: ", contact_lang_value: "Bahasa Jepang, Bahasa Vietnam, Bahasa Indonesia, Bahasa Inggris",
+                contact_form_title: "Formulir Kontak", form_name_label: "Nama Lengkap", form_required: "Wajib", form_company_label: "Nama Perusahaan", form_email_label: "Email", form_tel_label: "Nomor Telepon", form_tel_placeholder: "Contoh: 090-1234-5678",
+                form_message_label: "Pesan", form_message_placeholder: "Tuliskan rincian pertanyaan Anda...", privacy_text_before: "Saya menyetujui ", privacy_link_text: "kebijakan privasi", privacy_text_after: ".", submit_btn: "Kirim Pesan",
+                gov_title: "Lembaga Terkait", gov1: "Imigrasi Jepang", gov2: "Kementerian Luar Negeri", gov3: "Kemenaker Jepang", gov4: "OTIT",
+                faq_title: "FAQ", faq_search_placeholder: "Cari pertanyaan (Contoh: pelatihan, durasi...)", 
+                faq1_q: "Berapa lama program magang berlangsung?", faq1_a: "Sistem saat ini dilanjutkan hingga tahun 2030 bagi yang sudah masuk ke Jepang. Koperasi berkomitmen untuk terus mendampingi dan memberikan dukungan penuh agar peserta dapat menyelesaikan magang dengan tenang.", 
+                faq2_q: "Apa perbedaan Sistem Pelatihan Kerja dengan Magang Teknis?", faq2_a: "Fokus dialihkan ke pengembangan tenaga kerja jangka panjang serta kemudahan transisi ke Tokutei Gino. Sistem baru ini menjamin pengembangan karir yang terstruktur selama 3 tahun dan perlindungan hak-hak pekerja yang lebih baik.", 
+                faq3_q: "Pekerjaan apa saja yang tersedia?", faq3_a: "Kami melayani berbagai bidang pekerjaan sesuai dengan regulasi yang berlaku. Silakan hubungi kami untuk konsultasi lebih rinci.", 
+                faq4_q: "Apa fitur utama dan keunggulan dari Sistem Pelatihan Kerja yang baru?", faq4_a: "Sistem baru bertujuan meningkatkan keterampilan hingga tingkat Tokutei Gino No. 1 dalam 3 tahun, serta membolehkan pindah perusahaan jika memenuhi persyaratan tertentu. Hal ini memberikan motivasi kerja jangka panjang bagi pekerja sekaligus membantu perusahaan mempertahankan SDM berkualifikasi.",
+                footer_org_name: "Koperasi Pengembangan Teknologi Asia", footer_links_title: "Tautan", footer_system_title: "Sistem", footer_system1: "Magang Teknis", footer_system2: "Keterampilan Khusus", footer_system4: "Pelatihan Kerja (2027)", copyright: "© 2026 Asia Technology Development Cooperative."
+            },
+            en: {
+                page_title: "Asia Technology Development Cooperative",
+                logo: "Asia Tech Dev Coop",
+                top_location: "Tokai City, Aichi Prefecture", top_hours: "Hours: Mon-Fri 8:00 - 17:00",
+                hero_badge: "High-Quality Talent Acceptance & Trusted Support",
+                nav_home: "Home", nav_about: "About", nav_services: "Services", nav_system: "Transition", nav_flow: "Flow", nav_faq: "FAQ", nav_contact: "Contact",
+                hero_title: "Connecting people and businesses, supporting the future.",
+                hero_desc: "Contributing to the growth of Japanese industries by accepting outstanding foreign talent.",
+                hero_btn1: "Contact Us", hero_btn2: "About System Change",
+                stat_occupations: "Diverse Specialized Professions", stat_support: "Dedicated Work & Life Support", stat_transition: "Smooth Transition to 2027 System",
+                system_title: "System Change", system_current_label: "Current System", system_current_name: "Technical Intern", system_current_date: "Active",
+                system_new_label: "New System", system_new_name: "Employment Training", system_new_date: "April 2027",
+                system_note_title: "※ Transition Note", system_note_text: "Current interns are supported until 2030.",
+                about_title: "About Us", about_name_label: "Name: ", about_name_value: "Asia Technology Development Cooperative",
+                about_address_label: "Address: ", about_address_value: "41-1 Torashinden, Nawa-cho, Tokai-shi, Aichi", about_map_link: "Google Maps",
+                about_tel_label: "TEL: ", about_rep_label: "Representative: ", about_rep_value: "Shohei Yamada",
+                about_philosophy_title: "Philosophy", about_philosophy_text: "Connecting Japanese businesses with foreign talent. We actively support trainees and Specified Skilled Workers while preparing smoothly for the new Employment Training System in 2027.",
+                point1_title: "🛡️ Strict Compliance", point1_desc: "Ensuring legal standards and peace of mind for companies and trainees alike.",
+                point2_title: "🗣️ Native Language Support", point2_desc: "Native staff available for immediate help and consultations.",
+                point3_title: "🤝 Long-term Retention Support", point3_desc: "Guiding workers smoothly from Technical Interns to Specified Skilled Workers.",
+                services_title: "Our Services", service1_title: "Acceptance Support", service1_desc: "Support procedures for technical interns and workers.",
+                service2_title: "Management Support", service2_desc: "Regular corporate visits per legal requirements.",
+                service3_title: "Life Support", service3_desc: "Japanese education, housing, and life consulting.",
+                service4_title: "Administrative Procedures", service4_desc: "Handling immigration and visa documentation.",
+                service5_title: "Multilingual Support", service5_desc: "Native translation and consulting for clear communication, with support for exchanges in Vietnamese and Japanese.",
+                service6_title: "Transition Support", service6_desc: "Helping smooth transition to 2027 new system.",
+                service7_title: "Specified Skilled Worker", service7_desc: "Registered Support Organization services.",
+                flow_title: "Process", flow1_title: "Inquiry", flow1_desc: "Detailed explanation of the system.", flow2_title: "Hearing", flow2_desc: "Understanding company needs.",
+                flow3_title: "Selection", flow3_desc: "Interviewing candidates.", flow4_title: "Submission", flow4_desc: "Document filing with authorities.", flow5_title: "Visa Application", flow5_desc: "Applying Certificate of Eligibility.",
+                flow6_title: "Entry", flow6_desc: "Arranging arrival to Japan.", flow7_title: "1-Month Training", flow7_desc: "Language and cultural adaptation.", flow8_title: "Assignment", flow8_desc: "Starting work at host company.",
+                flow9_title: "Retention Support", flow9_desc: "Ongoing support during work period.", flow10_title: "System Transition", flow10_desc: "Assisting 2027 system transition.",
+                partner_title: "Sending Partner", partner_address_label: "Address: ", partner_country_label: "Country: ", partner_country_value: "Vietnam", partner_rep_label: "Representative: ",
+                contact_title: "Contact", contact_info_title: "Information", contact_address_label: "Address: ", contact_tel_label: "TEL: ", contact_hours_label: "Hours: ", contact_hours_value: "Mon - Fri (8:00 - 17:00)",
+                contact_sns_label: "SNS: ", contact_sns_value: "LINE / Facebook / ZALO", contact_lang_label: "Languages Supported: ", contact_lang_value: "Japanese, Vietnamese, Indonesian, English",
+                contact_form_title: "Contact Form", form_name_label: "Name", form_required: "Required", form_company_label: "Company", form_email_label: "Email", form_tel_label: "Phone", form_tel_placeholder: "e.g. 090-1234-5678",
+                form_message_label: "Message", form_message_placeholder: "Enter inquiry details...", privacy_text_before: "I agree to ", privacy_link_text: "privacy policy", privacy_text_after: ".", submit_btn: "Send Message",
+                gov_title: "Related Agencies", gov1: "Immigration", gov2: "MOFA", gov3: "MHLW", gov4: "OTIT",
+                faq_title: "FAQ", faq_search_placeholder: "Search FAQ (e.g., training, duration...)", 
+                faq1_q: "How long does the current system last?", faq1_a: "Current interns remain valid until 2030. Our cooperative is fully committed to providing continuous guidance so interns can focus on their skills with peace of mind.", 
+                faq2_q: "What is the new Training-Employment system?", faq2_a: "Shifting focus from training to securing talent and developing long-term employment. The new system ensures a structured 3-year career pathway and enhanced protection of human rights.", 
+                faq3_q: "Which jobs are eligible?", faq3_a: "We support various industries designated by regulations. Please feel free to contact us for specific requirements.", 
+                faq4_q: "What are key features of the new Training-Employment system?", faq4_a: "It aims to raise skills to Specified Skilled Worker Level 1 within 3 years, and allows job transfers under specific regulatory conditions. This boosts long-term motivation for workers while helping companies retain skilled staff.",
+                footer_org_name: "Asia Tech Dev Coop", footer_links_title: "Links", footer_system_title: "Systems", footer_system1: "Technical Intern", footer_system2: "Specified Skilled Worker", footer_system4: "New Training (2027)", copyright: "© 2026 Asia Technology Development Cooperative."
+            }
+        };
+
+        const originalTexts = {};
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            originalTexts[el.getAttribute('data-i18n')] = el.innerHTML;
+        });
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || {};
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (lang === 'ja') {
+                    el.innerHTML = originalTexts[key];
+                } else if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+            document.documentElement.setAttribute('lang', lang);
+            document.getElementById('langField').value = lang;
+        }
+
+        document.getElementById('langSwitch').addEventListener('change', function() {
+            applyLanguage(this.value);
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('active');
+            });
+        });
+
+        // FAQ Search Filter
+        const faqSearchInput = document.getElementById('faqSearchInput');
+        faqSearchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // Form agreement check
+        const agreeCheckbox = document.getElementById('agreePrivacy');
+        const submitBtn = document.getElementById('submitBtn');
+        agreeCheckbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+
+        // Scroll Progress & Back To Top
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+
+            const backToTopBtn = document.getElementById('backToTop');
+            if (winScroll > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
